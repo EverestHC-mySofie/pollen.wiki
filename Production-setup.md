@@ -18,7 +18,7 @@ Pollen instances car run behind an HTTP load balancer without additional configu
 
 ## Performance and throughput
 
-A single Pollen server instance on a single CPU can handle tens of thousands concurrent connections. The upper limit depends on several factors, such as the computational power of your CPUs. The peculiarities of your use cases, in particular the average duration of your connections and the number of events pushed every second, may also influence the overall throughput.
+A single Pollen server instance on a single CPU can handle tens of thousands concurrent connections. The upper limit depends on several factors, such as the computational power of your CPUs or the available network bandwidth per instance. The peculiarities of your use cases, such as the average duration of your connections, the number of events pushed every second or the size of payloads you push to the streams, may also influence the overall throughput.
 
 
 
