@@ -1,6 +1,6 @@
 ## Moving to production
 
-In development, it is convenient to be able to run Pollen and regular Rails requests inside the same processes. In production, though, you should probably run Pollen on dedicated instances.
+In development, it is convenient to be able to run Pollen and regular Rails requests inside the same processes. In production, though, especially if you expect high traffic, you should probably run Pollen on dedicated instances.
 
 To do so, you probably should:
 
@@ -13,5 +13,7 @@ end
 ```
 
 * or run Pollen in its own Rails application loading only models used for authentication purposes, for example from an Engine or Railtie.
+
+Pollen instances car run behind an HTTP load balancer without additional configuration. You should only ensure the load balancer will allow long running HTTP connections. On each instance, the pubsub events triggered by Redis and not matching an active stream will simply be discarded.
 
 ## Performances and throughput
