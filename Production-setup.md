@@ -16,4 +16,9 @@ end
 
 Pollen instances car run behind an HTTP load balancer without additional configuration. You should only ensure the load balancer will allow long running HTTP connections. On each instance, the pubsub events triggered by Redis and not matching an active stream will simply be discarded.
 
-## Performances and throughput
+## Performance and throughput
+
+A single Pollen server instance on a single CPU can handle tens of thousands concurrent connections. The upper limit depends on several factors, such as the computational power of your CPUs. The peculiarities of your use cases, in particular the average duration of your connections and the number of events pushed every second, may also influence the overall throughput.
+
+
+
