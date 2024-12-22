@@ -14,7 +14,7 @@ end
 
 * or run Pollen in its own Rails application loading only models used for authentication purposes, for example from an Engine or Railtie.
 
-Pollen instances car run behind an HTTP load balancer without additional configuration. You should only ensure the load balancer will allow long running HTTP connections. On each instance, the pubsub events triggered by Redis and not matching an active stream will simply be discarded.
+Pollen instances car run behind an HTTP load balancer without additional configuration. On each instance, the pubsub events triggered by Redis and not matching an active stream will simply be discarded. You should ensure the load balancer will allow long running HTTP connections, that is, does not define a short value for timeout. If you expect high traffic, keep in mind that the max number of concurrent connections is limited. You may consider using high-throughput reverse proxies, such as HAProxy, with a multitier (level 4 - level 7) setup.
 
 ## Throughput and capacity planning
 
